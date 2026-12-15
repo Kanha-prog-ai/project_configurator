@@ -1,103 +1,75 @@
+# React + TypeScript + Vite
 
-# Product Configurator
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
-This project is a web-based product configurator that allows users to customize a product according to their preferences. I built it using React and TypeScript, with the aim of making product customization simple and interactive.
+Currently, two official plugins are available:
 
-Users can add their own text, upload images, change colors, and customize different parts of a product. The changes can also be viewed through a 3D preview.
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-## Features
+## React Compiler
 
-- Customize different product sections independently.
-- Add text and change its font, size, and color.
-- Upload images and use them in product designs.
-- Change product colors.
-- Adjust the position and rotation of design elements.
-- Preview the customized product in 3D.
-- Manage design layers.
-- Calculate product pricing based on customizations.
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-## Technologies Used
+## Expanding the ESLint configuration
 
-- React.js
-- TypeScript
-- Vite
-- Three.js
-- React Three Fiber
-- React Three Drei
-- Zustand
-- HTML5 Canvas
-- CSS
+If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
 
-## Getting Started
+```js
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      // Other configs...
 
-Follow these steps to run the project on your computer.
+      // Remove tseslint.configs.recommended and replace with this
+      tseslint.configs.recommendedTypeChecked,
+      // Alternatively, use this for stricter rules
+      tseslint.configs.strictTypeChecked,
+      // Optionally, add this for stylistic rules
+      tseslint.configs.stylisticTypeChecked,
 
-### 1. Clone the repository
+      // Other configs...
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+      // other options...
+    },
+  },
+])
 
-```bash
-git clone YOUR_REPOSITORY_URL
 ```
 
-### 2. Open the project folder
+You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
 
-```bash
-cd configurator
+```js
+// eslint.config.js
+import reactX from 'eslint-plugin-react-x'
+import reactDom from 'eslint-plugin-react-dom'
+
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      // Other configs...
+      // Enable lint rules for React
+      reactX.configs['recommended-typescript'],
+      // Enable lint rules for React DOM
+      reactDom.configs.recommended,
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+      // other options...
+    },
+  },
+])
+
 ```
-
-### 3. Install dependencies
-
-```bash
-npm install
-```
-
-### 4. Run the project
-
-```bash
-npm run dev
-```
-
-Open the local URL shown in your terminal, usually:
-
-`http://localhost:5173/`
-
-## Build
-
-To create the production build, run:
-
-```bash
-npm run build
-```
-
-## Project Structure
-
-```text
-src/
-├── core/
-│   ├── products/
-│   ├── config.ts
-│   ├── store.ts
-│   └── types.ts
-├── editor2d/
-├── preview3d/
-├── render/
-├── services/
-│   ├── assets/
-│   ├── pdf/
-│   ├── pricing/
-│   └── shopify/
-├── shared/
-├── ui/
-└── App.tsx
-```
-
-## About the Project
-
-I developed this project as part of a technical assessment to explore how 2D editing and 3D product visualization can work together in a single application.
-
-The main focus was on learning React, TypeScript, state management, canvas rendering, and 3D visualization.
-
-## Author
-
-**Kanha Dhangar**
-
-GitHub: https://github.com/Kanha-prog-ai
